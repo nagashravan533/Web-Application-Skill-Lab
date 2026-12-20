@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Estimate time and auxiliary space complexity from code with transparent, educational heuristics." />
+  <title>Big-O Complexity Checker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Big-O Checker home"><span class="brand-mark">O</span><span>Big-O <b>Checker</b></span></a>
+    <nav><a href="#analyzer">Analyzer</a><a href="#guide">Quick guide</a><a href="https://github.com/nagashravan533/Web-Application-Skill-Lab" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> ALGORITHM EFFICIENCY WORKSPACE</div>
+      <h1>Understand your code's<br /><span>Big-O complexity.</span></h1>
+      <p class="hero-copy">A practical learning tool that scans common loop and recursion patterns, estimates time and auxiliary space, and explains the reasoning.</p>
+      <a class="primary-link" href="#analyzer">Start analyzing <span>↓</span></a>
+      <div class="hero-stats"><div><strong>04</strong><small>Languages</small></div><div><strong>02</strong><small>Complexity metrics</small></div><div><strong>100%</strong><small>In-browser analysis</small></div></div>
+    </section>
+
+    <section id="analyzer" class="workspace">
+      <div class="section-heading"><div><div class="eyebrow">CODE ANALYZER</div><h2>Analyze a snippet</h2></div><span class="local-tag">● Runs locally in your browser</span></div>
+      <div class="editor-card">
+        <div class="editor-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><label for="language">Language</label><select id="language"><option value="c">C</option><option value="cpp">C++</option><option value="python">Python</option><option value="java">Java</option></select><button id="load-example" class="quiet-button" type="button">Load example</button></div>
+        <label class="sr-only" for="code-input">Paste code to analyze</label>
+        <textarea id="code-input" spellcheck="false" placeholder="Paste a function or code snippet here...">int sumPairs(int n) {
+    int total = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            total++;
+        }
+    }
+    return total;
+}</textarea>
+        <div class="editor-footer"><span id="char-count">0 characters</span><button id="analyze-button" class="analyze-button" type="button">Analyze complexity <span>→</span></button></div>
+      </div>
+      <p id="error-message" class="error-message" role="alert" aria-live="polite"></p>
+
+      <section id="results" class="results" aria-live="polite" hidden>
+        <div class="result-heading"><div><div class="eyebrow">ANALYSIS REPORT</div><h2>Your complexity estimate</h2></div><span class="estimate-tag">Heuristic estimate</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-label">TIME COMPLEXITY</span><strong id="time-result">O(n²)</strong><p id="time-reason">Nested loops were detected.</p></article>
+          <article class="metric-card"><span class="metric-label">AUXILIARY SPACE</span><strong id="space-result">O(1)</strong><p id="space-reason">No input-sized allocation was detected.</p></article>
+        </div>
+        <article class="explanation-card"><h3>What the analyzer noticed</h3><ul id="reason-list"></ul></article>
+        <div class="disclaimer"><strong>Learning note</strong><span>This is a static, pattern-based estimate—not a compiler or formal proof. It may miss library behavior, data-dependent loops, complex recursion, and language-specific details. Always validate the result by reasoning about the algorithm.</span></div>
+      </section>
+    </section>
+
+    <section id="guide" class="guide-section">
+      <div class="eyebrow">QUICK GUIDE</div><h2>Read the growth, not the clock.</h2>
+      <div class="guide-grid">
+        <article><span class="guide-symbol">01</span><h3>Time complexity</h3><p>Describes how the number of operations grows as the input size increases.</p><code>One loop → often O(n)</code></article>
+        <article><span class="guide-symbol">02</span><h3>Space complexity</h3><p>Estimates extra memory used by the algorithm, excluding the input itself.</p><code>Fixed variables → O(1)</code></article>
+        <article><span class="guide-symbol">03</span><h3>Nested loops</h3><p>Independent loops over the same input commonly multiply their iteration counts.</p><code>Two n-loops → often O(n²)</code></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>Big-O Complexity Checker</span><span>Built as an educational web application · <a href="https://github.com/nagashravan533/Web-Application-Skill-Lab">View source</a></span></footer>
+</body>
+</html>
